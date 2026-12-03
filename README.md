@@ -2,6 +2,9 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/GUI-PySide6%20%2F%20Desktop-41CD52?style=flat&logo=qt&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat&logo=git&logoColor=white)
 ![Portfolio](https://img.shields.io/badge/GitHub-Portfolio-181717?style=flat&logo=github&logoColor=white)
 
@@ -27,6 +30,24 @@ A desktop chess application featuring a custom-built Python chess engine and an 
 - Real-time position evaluation and captured-piece tracking.
 - Multithreaded AI calculations for responsive gameplay.
 - Self-contained architecture with no external chess engine binaries or image and sound assets.
+
+---
+
+### 🔐 [CipherGuard](./CipherGuard/)
+
+A lightweight, completely offline web application for analyzing password security, generating strong passwords, and demonstrating cryptographic hashing concepts.
+
+- **Type:** Web Application (Client-Side / Offline)
+- **Languages:** HTML5, CSS3, Vanilla JavaScript
+- **Dependencies:** None (zero external libraries)
+- **Status:** Completed
+
+**Highlights:**
+- Real-time password strength analyzer with instant feedback.
+- Customizable secure password generator.
+- Interactive cryptographic hashing demo visualizing the avalanche effect.
+- Modern, responsive interface with Light and Dark mode switching.
+- Runs 100% offline directly in any modern browser.
 
 ---
 
