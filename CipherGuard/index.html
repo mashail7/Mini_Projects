@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализ на сигурността и генериране на пароли</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="app-logo">
+          <img src="logo.jpg" alt="Лого сигурност" class="app-logo-img">
+        </div>
+        <div class="brand-text">
+          <h1>Анализ на сигурността и генериране на пароли</h1>
+          <p class="subtitle">Проверете колко сигурна е вашата парола и създайте нова, трудна за разбиване.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle-btn"
+        aria-label="Превключи към тъмна тема"
+        title="Превключи цветовата тема"
+      >
+        <span class="theme-icon" id="theme-icon-sun" hidden aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="theme-icon" id="theme-icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </span>
+        <span id="theme-toggle-label">Тъмна тема</span>
+      </button>
+    </header>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Основни модули на приложението">
+      <button
+        type="button"
+        class="tab-btn is-active"
+        role="tab"
+        id="tab-btn-analyzer"
+        data-tab="analyzer"
+        aria-selected="true"
+        aria-controls="panel-analyzer"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Анализатор на пароли</span>
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        id="tab-btn-generator"
+        data-tab="generator"
+        aria-selected="false"
+        aria-controls="panel-generator"
+        tabindex="-1"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+        </svg>
+        <span>Генератор на пароли</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- Анализатор -->
+      <section
+        id="panel-analyzer"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-analyzer"
+      >
+        <div class="card">
+          <div class="card-header">
+            <h2>Проверка на сигурността в реално време</h2>
+            <p class="card-description">
+              Анализирайте дължината, разнообразието на символите, информационната ентропия и устойчивостта срещу атаки чрез груба сила.
+            </p>
+          </div>
+
+          <div>
+            <label for="analyzer-input" class="field-label">Въведете парола за анализ</label>
+            <div class="password-input-row">
+              <div class="input-with-toggle">
+                <input
+                  type="password"
+                  id="analyzer-input"
+                  class="mono-input"
+                  placeholder="Въведете парола (напр. Plovdiv2026!)..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  autocapitalize="off"
+                >
+                <button
+                  type="button"
+                  id="toggle-visibility-btn"
+                  class="icon-btn"
+                  aria-label="Покажи паролата"
+                  aria-pressed="false"
+                  title="Покажи или скрий паролата"
+                >
+                  <span class="eye-icon" id="eye-icon-show" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </span>
+                  <span class="eye-icon" id="eye-icon-hide" hidden aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                      <line x1="2" x2="22" y1="2" y2="22"></line>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <button type="button" id="clear-password-btn" class="btn btn-secondary">Изчисти</button>
+            </div>
+            <p class="field-hint">
+              Позволени са само английски букви (A-Z, a-z), цифри (0-9) и стандартни ASCII специални символи без интервали.
+            </p>
+
+            <div id="analyzer-validation-warning" class="alert alert-error" role="alert" hidden>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" x2="12" y1="8" y2="12"></line>
+                <line x1="12" x2="12.01" y1="16" y2="16"></line>
+              </svg>
+              <span id="analyzer-validation-text"></span>
+            </div>
+          </div>
+
+          <div class="strength-overview">
+            <div class="strength-header">
+              <span class="strength-title">Обща оценка на силата:</span>
+              <span id="strength-badge" class="strength-badge state-neutral">Въведете парола</span>
+            </div>
+            <div
+              class="strength-meter"
+              id="strength-meter"
+              role="progressbar"
+              aria-label="Ниво на сигурност на паролата"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="strength-bar-fill" class="strength-bar-fill state-neutral"></div>
+            </div>
+            <div class="strength-scale" aria-hidden="true">
+              <span>Много слаба</span>
+              <span>Слаба</span>
+              <span>Средна</span>
+              <span>Силна</span>
+              <span>Много силна</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Дължина (L)</span>
+              <strong id="metric-length" class="metric-value mono-text">0 знака</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Набор символи (N)</span>
+              <strong id="metric-pool" class="metric-value mono-text">0</strong>
+            </div>
+            <div class="metric-card metric-card-tooltip" tabindex="0" aria-describedby="entropy-tooltip">
+              <span class="metric-label metric-label-with-info">
+                <span>Ентропия (H = L · log₂N)</span>
+                <span class="info-badge" aria-hidden="true">?</span>
+              </span>
+              <strong id="metric-entropy" class="metric-value mono-text">0 бита</strong>
+              <div id="entropy-tooltip" class="tooltip-bubble" role="tooltip">
+                Показва колко трудна за отгатване е паролата. Колкото по-висока е стойността в битове, толкова по-сигурна е тя (над 60 бита е добра защита, а над 80 е много висока).
+              </div>
+            </div>
+          </div>
+
+          <div id="pattern-warnings-box" class="alert alert-warning" role="status" hidden>
+            <div class="alert-header">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+              <strong>Открити уязвимости (намаляват крайната оценка):</strong>
+            </div>
+            <ul id="pattern-warnings-list" class="warning-list"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Критерии за състав</h3>
+          <ul class="checklist" id="analyzer-checklist">
+            <li class="checklist-item" data-check="minLength">
+              <span class="check-indicator" aria-hidden="true"></span>
+              <span>Минимум 12 символа</span>
+            </li>
+            <li class="checklist-item" data-check="hasLower">
+              <span class="check-indicator" aria-hidden="true"></span>
+              <span>Малки латински букви (a-z)</span>
+            </li>
+            <li class="checklist-item" data-check="hasUpper">
+              <span class="check-indicator" aria-hidden="true"></span>
+              <span>Главни латински букви (A-Z)</span>
+            </li>
+            <li class="checklist-item" data-check="hasDigit">
+              <span class="check-indicator" aria-hidden="true"></span>
+              <span>Цифри (0-9)</span>
+            </li>
+            <li class="checklist-item" data-check="hasSpecial">
+              <span class="check-indicator" aria-hidden="true"></span>
+              <span>Специални символи (!@#$...)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header-inline">
+            <h3>Оценка на времето за разбиване (груба сила)</h3>
+            <span class="formula-pill mono-text">t = 0.5 × 2ᴴ / скорост</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Сценарий на атака</th>
+                  <th>Очаквано средно време</th>
+                </tr>
+              </thead>
+              <tbody id="crack-times-tbody">
+                <tr>
+                  <td>Онлайн атака с ограничение (1 000 опита/сек)</td>
+                  <td class="mono-text time-cell">-</td>
+                </tr>
+                <tr>
+                  <td>Офлайн атака със защитен хеш (10 000 опита/сек)</td>
+                  <td class="mono-text time-cell">-</td>
+                </tr>
+                <tr>
+                  <td>Мощен GPU клъстер при бърз хеш (10 000 000 000 опита/сек)</td>
+                  <td class="mono-text time-cell">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Генератор -->
+      <section
+        id="panel-generator"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-generator"
+        hidden
+      >
+        <div class="card">
+          <div class="card-header">
+            <h2>Криптографски генератор на пароли</h2>
+            <p class="card-description">
+              Използва вградения криптографски генератор на браузъра (CSPRNG) и гарантира присъствие на избран тип символи чрез разбъркване по Fisher-Yates.
+            </p>
+          </div>
+
+          <div class="generator-output-box">
+            <div class="generated-password-wrap">
+              <output id="generator-output" class="generated-password mono-text" aria-live="polite"></output>
+              <div class="generator-badges">
+                <span id="generator-strength-badge" class="strength-badge state-neutral">-</span>
+                <span id="generator-entropy-badge" class="entropy-pill mono-text">0 бита</span>
+              </div>
+            </div>
+
+            <div class="generator-actions">
+              <button type="button" id="generate-btn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+                <span>Генерирай нова</span>
+              </button>
+
+              <button type="button" id="copy-btn" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copy-btn-label">Копирай</span>
+              </button>
+
+              <button type="button" id="analyze-generated-btn" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <span>Анализирай подробно</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="generator-controls">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="length-slider" class="field-label">Дължина на паролата</label>
+                <span id="length-value" class="length-readout mono-text">16</span>
+              </div>
+              <input
+                type="range"
+                id="length-slider"
+                class="range-slider"
+                min="8"
+                max="64"
+                value="16"
+              >
+              <div class="slider-bounds mono-text" aria-hidden="true">
+                <span>8</span>
+                <span>24</span>
+                <span>40</span>
+                <span>64</span>
+              </div>
+            </div>
+
+            <div class="options-grid">
+              <label class="checkbox-card">
+                <input type="checkbox" id="opt-uppercase" checked>
+                <span>Главни букви (A-Z)</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" id="opt-lowercase" checked>
+                <span>Малки букви (a-z)</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" id="opt-digits" checked>
+                <span>Цифри (0-9)</span>
+              </label>
+
+              <label class="checkbox-card">
+                <input type="checkbox" id="opt-special" checked>
+                <span>Специални символи</span>
+              </label>
+            </div>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="opt-exclude-similar">
+              <span>Изключи сходни символи (0, O, l, 1, I)</span>
+            </label>
+
+            <div id="generator-notice" class="alert alert-warning" role="status" hidden>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" x2="12" y1="8" y2="12"></line>
+                <line x1="12" x2="12.01" y1="16" y2="16"></line>
+              </svg>
+              <span>Трябва да остане избран поне един набор от символи.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
